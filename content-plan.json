@@ -1,0 +1,178 @@
+[
+  {
+    "week": 1,
+    "day": "Tuesday",
+    "series": "Tuesday Talks",
+    "pillar": "Supply Chain & Logistics",
+    "theme": "The changing supply chain landscape",
+    "text": "What is the biggest challenge facing supply chains today: cost, visibility, technology or talent? What makes it the biggest challenge?",
+    "format": "Open discussion / industry debate",
+    "hostAction": "Post the prompt; invite 1–2 members to share a practical perspective; keep the discussion moving.",
+    "memberContribution": "Share an example, opinion or lesson from your work."
+  },
+  {
+    "week": 1,
+    "day": "Thursday",
+    "series": "Mentorship Thursday",
+    "pillar": "Careers & Mentorship",
+    "theme": "Career journeys",
+    "text": "What is one career decision that significantly shaped your professional journey? What did it teach you?",
+    "format": "Reflection question",
+    "hostAction": "Invite an experienced member to start the conversation with a short response.",
+    "memberContribution": "Share a turning point, lesson or question about career direction."
+  },
+  {
+    "week": 1,
+    "day": "Friday",
+    "series": "Support Friday",
+    "pillar": "Leadership & Growth",
+    "theme": "Professional introductions and support",
+    "text": "What is one skill you are currently trying to develop? Is there someone in the community who could share advice or resources?",
+    "format": "Peer-support thread",
+    "hostAction": "Encourage members to state what help they need and what they can offer in return.",
+    "memberContribution": "Offer advice, resources, feedback or an introduction where appropriate."
+  },
+  {
+    "week": 1,
+    "day": "Saturday",
+    "series": "Opportunity Saturday",
+    "pillar": "Opportunities & Events",
+    "theme": "Industry opportunities",
+    "text": "Have you come across a relevant job opening, internship, industry event, webinar, course or referral? Share it with the group.",
+    "format": "Opportunity roundup",
+    "hostAction": "Share verified opportunities with role/event name, location, deadline and source link where available.",
+    "memberContribution": "Share useful and relevant opportunities; include eligibility or deadline details."
+  },
+  {
+    "week": 2,
+    "day": "Tuesday",
+    "series": "Tuesday Talks",
+    "pillar": "Supply Chain & Logistics",
+    "theme": "Technology in operations",
+    "text": "How are AI, automation and digitalisation changing the way we work? Where are you seeing practical value—and where is the hype?",
+    "format": "Trend discussion",
+    "hostAction": "Invite a member working with technology, systems or analytics to share a real example.",
+    "memberContribution": "Share a tool, use case, challenge or observation."
+  },
+  {
+    "week": 2,
+    "day": "Thursday",
+    "series": "Mentorship Thursday",
+    "pillar": "Careers & Mentorship",
+    "theme": "Career transitions",
+    "text": "What should someone consider before moving from operations into consulting, strategy or a different function?",
+    "format": "Career advice thread",
+    "hostAction": "Tag or invite members who have made a career transition to share lessons.",
+    "memberContribution": "Share a transition story, practical advice or a question."
+  },
+  {
+    "week": 2,
+    "day": "Friday",
+    "series": "Support Friday",
+    "pillar": "Leadership & Growth",
+    "theme": "Problem-solving circle",
+    "text": "Share one professional challenge you are currently facing. What kind of input would help you move forward?",
+    "format": "Ask-for-help thread",
+    "hostAction": "Model a clear request: brief context, what has been tried and the specific help needed.",
+    "memberContribution": "Offer practical suggestions, a useful contact or a different perspective."
+  },
+  {
+    "week": 2,
+    "day": "Saturday",
+    "series": "Opportunity Saturday",
+    "pillar": "Opportunities & Events",
+    "theme": "Events and networking",
+    "text": "What conferences, webinars, workshops or networking opportunities are coming up in your field?",
+    "format": "Community-sourced list",
+    "hostAction": "Encourage members to include date, format, cost (if any) and registration link.",
+    "memberContribution": "Share events and explain who may find them useful."
+  },
+  {
+    "week": 3,
+    "day": "Tuesday",
+    "series": "Tuesday Talks",
+    "pillar": "Supply Chain & Logistics",
+    "theme": "Sustainability in supply chains",
+    "text": "Is sustainable logistics a business necessity or still seen as a cost burden? What practical steps can companies take?",
+    "format": "Industry debate",
+    "hostAction": "Invite perspectives from logistics, procurement, manufacturing or sustainability professionals.",
+    "memberContribution": "Share a practical initiative, trade-off or business example."
+  },
+  {
+    "week": 3,
+    "day": "Thursday",
+    "series": "Mentorship Thursday",
+    "pillar": "Careers & Mentorship",
+    "theme": "Leadership lessons",
+    "text": "What is one leadership lesson you wish you had learned earlier in your career?",
+    "format": "Lessons-learned thread",
+    "hostAction": "Ask one experienced member to open with a concise lesson from experience.",
+    "memberContribution": "Share a lesson, mistake, habit or leadership principle."
+  },
+  {
+    "week": 3,
+    "day": "Friday",
+    "series": "Support Friday",
+    "pillar": "Leadership & Growth",
+    "theme": "Collaboration corner",
+    "text": "What are you working on right now? Are you looking for a collaborator, a sounding board or a particular skill set?",
+    "format": "Collaboration request",
+    "hostAction": "Encourage specific requests and clear descriptions of what members can contribute.",
+    "memberContribution": "Share a project, expertise or collaboration interest."
+  },
+  {
+    "week": 3,
+    "day": "Saturday",
+    "series": "Opportunity Saturday",
+    "pillar": "Opportunities & Events",
+    "theme": "Learning opportunities",
+    "text": "Share a course, certification, industry report, podcast, book or other resource that has helped you professionally.",
+    "format": "Resource exchange",
+    "hostAction": "Ask members to add one line explaining why they recommend the resource.",
+    "memberContribution": "Share a resource with its intended audience and link, if available."
+  },
+  {
+    "week": 4,
+    "day": "Tuesday",
+    "series": "Tuesday Talks",
+    "pillar": "Supply Chain & Logistics",
+    "theme": "Real-world case discussion",
+    "text": "Present a business or logistics challenge: if you were responsible for solving it, what would you investigate first and why?",
+    "format": "Case study challenge",
+    "hostAction": "Post a short, anonymised scenario; invite different functions to propose solutions.",
+    "memberContribution": "Suggest an approach, identify risks or ask clarifying questions."
+  },
+  {
+    "week": 4,
+    "day": "Thursday",
+    "series": "Mentorship Thursday",
+    "pillar": "Careers & Mentorship",
+    "theme": "Ask the experts",
+    "text": "What career-related question would you like an experienced professional to answer? Add your context so the advice can be useful.",
+    "format": "Expert Q&A",
+    "hostAction": "Invite one experienced member to respond to selected questions; agree on their availability first.",
+    "memberContribution": "Ask a focused question or share experience relevant to a question."
+  },
+  {
+    "week": 4,
+    "day": "Friday",
+    "series": "Support Friday",
+    "pillar": "Leadership & Growth",
+    "theme": "Member spotlight",
+    "text": "Would you like to introduce your work, expertise and current professional goals? Share what you do and the kind of connections or support you are open to.",
+    "format": "Member spotlight",
+    "hostAction": "Feature a willing member; get their consent before sharing their profile or details.",
+    "memberContribution": "Introduce yourself, your expertise and what you are looking to learn or contribute."
+  },
+  {
+    "week": 4,
+    "day": "Saturday",
+    "series": "Opportunity Saturday",
+    "pillar": "Opportunities & Events",
+    "theme": "Monthly community roundup",
+    "text": "What was one useful opportunity, resource, conversation or connection you found through the community this month?",
+    "format": "Monthly roundup",
+    "hostAction": "Compile the month's useful links, opportunities and highlights; invite suggestions for next month.",
+    "memberContribution": "Share a highlight, useful link or idea for a future discussion."
+  }
+]

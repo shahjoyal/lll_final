@@ -76,3 +76,13 @@ The admin cookie will then use the `Secure` flag, so HTTPS is required.
 ## Newsletter sending
 
 The current implementation stores subscribers and gives the admin a clean subscriber list. It does not automatically send emails yet. If you want, an SMTP/Resend/Mailgun integration can be added later so you can compose a newsletter and send it to active subscribers from the admin dashboard.
+
+## Team Calendar (Joyal & Aayushi)
+
+Admin → **Team Calendar** tab. Every date shows two buttons, *Joyal* and *Aayushi*. Click one to open that person's day:
+
+- **To-do list** – add, tick off and delete tasks.
+- **Community posts** – type the post text (or start from the 4-week content plan), set series/status, and hit **Copy text** to paste it into the community.
+- **Import 4-week content plan** – fills the calendar with the 16 Tue/Thu/Fri/Sat posts from `Beyond_Operations_Content_Calendar.xlsx` (data lives in `content-plan.json`).
+
+Everything is stored in MongoDB (collection `calendaritems`), so any admin who logs in sees the same tasks and posts. No new env vars or dependencies are needed.

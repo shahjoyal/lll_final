@@ -17,6 +17,7 @@ async function checkAuth(){
     $('#loginView').hidden = true; $('#dashboardView').hidden = false;
     initNewsletterPanel();
     initEpisodesPanel();
+    initCalendarPanel();
     await refresh();
   } catch { $('#loginView').hidden = false; $('#dashboardView').hidden = true; }
 }
@@ -72,7 +73,7 @@ $('#loginForm').addEventListener('submit',async e=>{
 $('#logoutBtn').addEventListener('click',async()=>{await api('/api/admin/logout',{method:'POST'});location.reload();});
 document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));tab.classList.add('active');
-  ['feedback','guests','subscribers','newsletter','episodes'].forEach(x=>$('#'+x+'Panel').hidden=x!==tab.dataset.tab);
+  ['feedback','calendar','guests','subscribers','newsletter','episodes'].forEach(x=>$('#'+x+'Panel').hidden=x!==tab.dataset.tab);
 }));
 
 /* ---------- Newsletter composer ---------- */

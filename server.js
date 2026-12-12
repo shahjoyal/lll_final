@@ -121,7 +121,30 @@ const newsletterSchema = new mongoose.Schema({
   sentAt: { type: Date, default: Date.now }
 });
 
+// Team calendar: to-dos and community post drafts for Joyal & Aayushi.
+// Dates are stored as plain 'YYYY-MM-DD' strings so there are no timezone surprises.
+const CAL_PEOPLE = ['joyal', 'aayushi'];
+const calendarItemSchema = new mongoose.Schema({
+  date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
+  assignee: { type: String, enum: CAL_PEOPLE, required: true },
+  type: { type: String, enum: ['task', 'post'], required: true },
+  text: { type: String, trim: true, maxlength: 5000, required: true }, // task title or the post text itself
+  done: { type: Boolean, default: false },                              // tasks only
+  // post-only fields (mirrors the Beyond Operations content calendar sheet)
+  series: { type: String, trim: true, maxlength: 100, default: '' },
+  pillar: { type: String, trim: true, maxlength: 100, default: '' },
+  theme: { type: String, trim: true, maxlength: 200, default: '' },
+  format: { type: String, trim: true, maxlength: 150, default: '' },
+  hostAction: { type: String, trim: true, maxlength: 1000, default: '' },
+  memberContribution: { type: String, trim: true, maxlength: 1000, default: '' },
+  status: { type: String, enum: ['not_started', 'drafted', 'posted'], default: 'not_started' },
+  createdBy: { type: String, trim: true, lowercase: true },
+  updatedBy: { type: String, trim: true, lowercase: true }
+}, { timestamps: true });
+calendarItemSchema.index({ date: 1, assignee: 1 });
+
 const Feedback = mongoose.model('Feedback', feedbackSchema);
+const CalendarItem = mongoose.model('CalendarItem', calendarItemSchema);
 const GuestRequest = mongoose.model('GuestRequest', guestSchema);
 const Subscriber = mongoose.model('Subscriber', subscriberSchema);
 const Admin = mongoose.model('Admin', adminSchema);
@@ -538,6 +561,136 @@ app.delete('/api/admin/episodes/:id', auth, async (req, res) => {
   if (!episode) return res.status(404).json({ message: 'Episode not found.' });
   await deleteImageFromGithub(episode.imagePath, episode.imageSha);
   res.json({ message: 'Episode deleted.' });
+});
+
+/* ---------- Team calendar (Joyal & Aayushi) ---------- */
+
+const CONTENT_PLAN = require('./content-plan.json');
+const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidDateStr(v) {
+  if (typeof v !== 'string' || !dateRegex.test(v)) return false;
+  const d = new Date(v + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === v;
+}
+function addDaysStr(v, n) {
+  const d = new Date(v + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function mondayOf(v) {
+  const dow = new Date(v + 'T00:00:00Z').getUTCDay(); // 0 = Sunday
+  return addDaysStr(v, -((dow + 6) % 7));
+}
+
+// Whitelists the fields an admin may set, so nothing unexpected reaches Mongo.
+function pickCalendarFields(body, type, partial) {
+  const out = {};
+  const set = (key, max) => {
+    if (typeof body[key] === 'string') out[key] = cleanString(body[key], max);
+  };
+  if (!partial || body.text !== undefined) set('text', type === 'task' ? 300 : 5000);
+  if (type === 'task') {
+    if (typeof body.done === 'boolean') out.done = body.done;
+  } else {
+    set('series', 100); set('pillar', 100); set('theme', 200); set('format', 150);
+    set('hostAction', 1000); set('memberContribution', 1000);
+    if (['not_started', 'drafted', 'posted'].includes(body.status)) out.status = body.status;
+  }
+  if (body.date !== undefined && isValidDateStr(body.date)) out.date = body.date;
+  if (CAL_PEOPLE.includes(body.assignee)) out.assignee = body.assignee;
+  return out;
+}
+
+app.get('/api/admin/calendar/plan', auth, (req, res) => {
+  res.json({ plan: CONTENT_PLAN });
+});
+
+app.get('/api/admin/calendar', auth, async (req, res) => {
+  try {
+    const { from, to } = req.query;
+    if (!isValidDateStr(from) || !isValidDateStr(to) || to < from || addDaysStr(from, 100) < to) {
+      return res.status(400).json({ message: 'Provide a valid from/to date range (max 100 days).' });
+    }
+    const items = await CalendarItem.find({ date: { $gte: from, $lte: to } })
+      .sort({ date: 1, type: 1, createdAt: 1 }).lean();
+    res.json({ items });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unable to load the calendar.' });
+  }
+});
+
+app.post('/api/admin/calendar', auth, async (req, res) => {
+  try {
+    const type = req.body.type === 'post' ? 'post' : req.body.type === 'task' ? 'task' : null;
+    if (!type) return res.status(400).json({ message: 'Type must be "task" or "post".' });
+    const fields = pickCalendarFields(req.body, type, false);
+    if (!fields.date) return res.status(400).json({ message: 'Please provide a valid date.' });
+    if (!fields.assignee) return res.status(400).json({ message: 'Please choose Joyal or Aayushi.' });
+    if (!fields.text) return res.status(400).json({ message: type === 'task' ? 'Please type a task.' : 'Please type the post text.' });
+    const item = await CalendarItem.create({ ...fields, type, createdBy: req.admin.email, updatedBy: req.admin.email });
+    res.status(201).json({ item });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unable to save right now.' });
+  }
+});
+
+// Fills the calendar with the 16 posts from the 4-week content plan (Tue/Thu/Fri/Sat).
+app.post('/api/admin/calendar/import-plan', auth, async (req, res) => {
+  try {
+    const startDate = req.body.startDate;
+    const mode = req.body.assignee;
+    if (!isValidDateStr(startDate)) return res.status(400).json({ message: 'Please pick a valid start date.' });
+    if (![...CAL_PEOPLE, 'alternate'].includes(mode)) return res.status(400).json({ message: 'Choose Joyal, Aayushi or alternate.' });
+
+    const monday = mondayOf(startDate);
+    const dayOffset = { Monday: 0, Tuesday: 1, Wednesday: 2, Thursday: 3, Friday: 4, Saturday: 5, Sunday: 6 };
+    let created = 0, skipped = 0;
+    for (let i = 0; i < CONTENT_PLAN.length; i++) {
+      const p = CONTENT_PLAN[i];
+      const date = addDaysStr(monday, (p.week - 1) * 7 + dayOffset[p.day]);
+      const assignee = mode === 'alternate' ? CAL_PEOPLE[i % 2] : mode;
+      const exists = await CalendarItem.exists({ type: 'post', date, assignee, theme: p.theme });
+      if (exists) { skipped++; continue; }
+      await CalendarItem.create({
+        date, assignee, type: 'post', text: p.text, series: p.series, pillar: p.pillar, theme: p.theme,
+        format: p.format, hostAction: p.hostAction, memberContribution: p.memberContribution,
+        status: 'not_started', createdBy: req.admin.email, updatedBy: req.admin.email
+      });
+      created++;
+    }
+    res.json({ message: `Added ${created} post${created === 1 ? '' : 's'}${skipped ? ` (${skipped} already existed)` : ''}.`, created, skipped, firstDate: monday });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unable to import the plan right now.' });
+  }
+});
+
+app.patch('/api/admin/calendar/:id', auth, async (req, res) => {
+  try {
+    const item = await CalendarItem.findById(req.params.id);
+    if (!item) return res.status(404).json({ message: 'Item not found.' });
+    const fields = pickCalendarFields(req.body, item.type, true);
+    if ('text' in fields && !fields.text) return res.status(400).json({ message: 'Text can\'t be empty.' });
+    Object.assign(item, fields, { updatedBy: req.admin.email });
+    await item.save();
+    res.json({ item });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unable to update right now.' });
+  }
+});
+
+app.delete('/api/admin/calendar/:id', auth, async (req, res) => {
+  try {
+    await CalendarItem.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Deleted.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unable to delete right now.' });
+  }
 });
 
 /* ---------- Newsletter ---------- */
