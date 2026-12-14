@@ -86,3 +86,8 @@ Admin → **Team Calendar** tab. Every date shows two buttons, *Joyal* and *Aayu
 - **Import 4-week content plan** – fills the calendar with the 16 Tue/Thu/Fri/Sat posts from `Beyond_Operations_Content_Calendar.xlsx` (data lives in `content-plan.json`).
 
 Everything is stored in MongoDB (collection `calendaritems`), so any admin who logs in sees the same tasks and posts. No new env vars or dependencies are needed.
+
+## Blog: "Let's Study Supply Chain, Bollywood Style"
+
+Homepage section `#blog` with one card per post, each opening its own page:
+`public/blog-k3g.html` (K3G) and `public/blog-do-you-wanna-partner.html` (Do You Wanna Partner). Images are in `public/blog/`; styles in `public/blog.css`. Posts are static HTML (not stored in Mongo).
